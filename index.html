@@ -880,39 +880,40 @@ document.querySelectorAll(".route-distance button").forEach(button => {
     });
 });
 
+// Keep paw pins readable without obscuring the map at regional zoom levels.
+function parkIconSize(zoom) {
+    if (zoom <= 6) return 13;
+    if (zoom <= 8) return 17;
+    if (zoom <= 10) return 23;
+    if (zoom <= 12) return 29;
+    return 36;
+}
+
 function createParkIcon(status) {
-
-    let color;
-
-    if (status === "free") {
-        color = "#218a3a";
-    } else if (status === "unknown") {
-        color = "#e2a520";
-    } else {
-        color = "#cf3f3f";
-    }
-
+    const color = status === "free" ? "#218a3a" :
+                  status === "unknown" ? "#e2a520" : "#cf3f3f";
+    const size = parkIconSize(map.getZoom());
+    const border = size <= 17 ? 1 : size <= 23 ? 2 : 3;
     return L.divIcon({
         className: "",
         html: `
             <div style="
-                width: 36px;
-                height: 36px;
+                width: ${size}px;
+                height: ${size}px;
                 background: ${color};
-                border: 3px solid white;
+                border: ${border}px solid white;
                 border-radius: 50%;
-                box-shadow: 0 2px 7px rgba(0,0,0,.35);
+                box-shadow: 0 2px 5px rgba(0,0,0,.3);
                 display: flex;
                 align-items: center;
                 justify-content: center;
-                font-size: 21px;
-            ">
-                🐾
-            </div>
+                font-size: ${Math.round(size * .58)}px;
+                line-height: 1;
+            ">🐾</div>
         `,
-        iconSize: [36, 36],
-        iconAnchor: [18, 18],
-        popupAnchor: [0, -20]
+        iconSize: [size, size],
+        iconAnchor: [size / 2, size / 2],
+        popupAnchor: [0, -size / 2]
     });
 }
 
@@ -1213,6 +1214,7 @@ Other notes:`
         .addTo(map)
         .bindPopup(popup, { maxHeight: 420, maxWidth: 330 });
 
+        marker.parkStatus = park.status;
         markers.push(marker);
     });
 
@@ -1238,6 +1240,16 @@ Other notes:`
         });
     }
 }
+
+// Resize existing pins on zoom without rebuilding popups or losing filters.
+map.on("zoomend", function() {
+    markers.forEach(marker => {
+        marker.setIcon(createParkIcon(marker.parkStatus));
+    });
+});
+
+// The map opens with no selected park or service popup.
+map.closePopup();
 
 // Favorites stay on this device; no account or server upload.
 const favoritesFilterButton = document.createElement("button");
