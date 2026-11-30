@@ -162,8 +162,12 @@ async function backupCloud(){
    const upload=await client.storage.from('fdp-owner-inspections').upload(path,new Uint8Array(bytes),{contentType:original.type,upsert:false,cacheControl:'3600'});
    if(upload.error){
     if(String(upload.error.statusCode||upload.error.status)!=='409')throw Error('Photo '+p.name+': '+upload.error.message);
-    const existing=await client.storage.from('fdp-owner-inspections').info(path);
-    if(existing.error||Number(existing.data?.metadata?.size)!==p.size)throw Error('Existing photo needs verification: '+p.name);
+    // Verify the actual private original, not the version-dependent info() metadata shape.
+    const existing=await client.storage.from('fdp-owner-inspections').download(path);
+    if(existing.error||!existing.data)throw Error('Existing photo could not be read: '+p.name+' ('+(existing.error?.message||'empty response')+')');
+    const savedBytes=new Uint8Array(await existing.data.arrayBuffer());
+    const localBytes=new Uint8Array(bytes);
+    if(savedBytes.length!==localBytes.length||!savedBytes.every((value,index)=>value===localBytes[index]))throw Error('Existing photo differs from local original: '+p.name+'; neither copy was changed');
    }
    manifest.push({id:p.id,name:p.name,type:p.type,size:p.size,path});
   }
