@@ -620,6 +620,9 @@ body:has(#pet-services[open]), body:has(#about-us[open]) { overflow:hidden; }
 .about-us h3 { margin:22px 0 6px; color:#217a32; font-size:1.13rem; }
 .about-us p { margin:0 0 12px; }
 .about-us .about-tagline { color:#217a32; font-weight:700; margin-bottom:18px; }
+.about-intro { display:grid; grid-template-columns:minmax(0, 240px) minmax(0, 1fr); gap:18px; align-items:start; margin:10px 0 6px; }
+.about-photo { display:block; width:100%; height:auto; border-radius:12px; }
+@media (max-width: 560px) { .about-intro { grid-template-columns:minmax(0, 1fr); gap:14px; } }
 .about-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px !important; }
 .about-actions a { display:inline-flex; align-items:center; min-height:44px; box-sizing:border-box; border:1px solid #217a32; border-radius:20px; padding:8px 16px; text-decoration:none; color:#217a32; font-weight:700; }
 .about-actions a:first-child { background:#217a32; color:#fff; }
@@ -1801,7 +1804,13 @@ mobileKeyToggle.addEventListener("click", function() {
   <h2 id="about-title">About Us</h2>
   <p class="about-tagline">Powered by Paws, Fueled by ZOOMIES!!</p>
   <h3>Meet Deb &amp; Sunnie</h3>
-  <p>Hi! I'm Deb, and Sunnie, my Miniature Schnauzer rescue, is my four-legged co-pilot. We love exploring the country together in our camper van, Liberty. Wherever the road takes us, finding a safe place for Sunnie to stretch her legs and get her zoomies out is a priority.</p>
+  <div class="about-intro">
+    <img class="about-photo" src="photos/about/deb-and-sunnie.jpeg?v=20261223" alt="Deb holding Sunnie at a scenic overlook with a bridge in the background" width="1536" height="1152">
+    <div>
+      <p>Hi! I'm Deb, a U.S. Air Force veteran, and Sunnie, my Miniature Schnauzer rescue, is my four-legged co-pilot. We call Indiana home and love exploring the country together in our camper van, Liberty.</p>
+      <p>In 2026, Sunnie and I drove through all 48 contiguous states &mdash; but the adventures continue! Wherever the road takes us, finding a safe place for Sunnie to stretch her legs and get her zoomies out is a priority.</p>
+    </div>
+  </div>
   <h3>Why Free Dog Parks?</h3>
   <p>Finding a free, fenced dog park while traveling isn't always as easy as it should be. We created FreeDogParks.com to help dog lovers, road trippers and RV travelers find places to play without having to guess what to expect when they arrive.</p>
   <h3>What makes our site different?</h3>
