@@ -614,7 +614,17 @@ header { position: relative; }
 .pet-services-button { margin-left:8px; background:#217a32; color:white; border-color:#217a32; }
 .services-close { display:flex; justify-content:flex-end; margin:0; }
 .services-close button { min-height:44px; padding:8px 14px; border:1px solid #999; border-radius:8px; background:white; color:#222; cursor:pointer; font:inherit; }
-body:has(#pet-services[open]) { overflow:hidden; }
+body:has(#pet-services[open]), body:has(#about-us[open]) { overflow:hidden; }
+.about-us { line-height:1.6; }
+.about-us h2 { margin:0 0 4px; color:#217a32; font-size:1.75rem; }
+.about-us h3 { margin:22px 0 6px; color:#217a32; font-size:1.13rem; }
+.about-us p { margin:0 0 12px; }
+.about-us .about-tagline { color:#217a32; font-weight:700; margin-bottom:18px; }
+.about-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px !important; }
+.about-actions a { display:inline-flex; align-items:center; min-height:44px; box-sizing:border-box; border:1px solid #217a32; border-radius:20px; padding:8px 16px; text-decoration:none; color:#217a32; font-weight:700; }
+.about-actions a:first-child { background:#217a32; color:#fff; }
+.about-footer-button { color:#237a35; font:inherit; font-weight:600; background:none; border:0; padding:8px; cursor:pointer; text-decoration:underline; }
+#aboutUsButton:focus-visible, .about-footer-button:focus-visible, .about-actions a:focus-visible { outline:2px solid #217a32; outline-offset:3px; }
 .service-card { max-width:650px; padding:18px; border:1px solid #ccd9cd; border-radius:12px; line-height:1.6; }
 .service-card h3 { margin-top:0; color:#217a32; }
 
@@ -788,6 +798,7 @@ header { position: relative; z-index: 1001; }
 </button>
 <a href="inspection.html" class="toggle-controls" style="text-decoration:none;color:#217a32;" id="inspectParkLink">INSPECT A PARK</a>
 <button id="petServicesButton" class="toggle-controls pet-services-button" type="button" aria-haspopup="dialog" aria-controls="pet-services">PET SERVICES</button>
+<button id="aboutUsButton" class="toggle-controls" type="button" aria-haspopup="dialog" aria-controls="about-us">ABOUT US</button>
 
 </header>
 
@@ -1785,7 +1796,24 @@ mobileKeyToggle.addEventListener("click", function() {
 <p><strong>Parking:</strong> Cars and Class B verified. Parking for larger rigs not verified.</p>
 <p><a href="https://thespawrc.com/" target="_blank" rel="noopener">Business website</a> · <a href="https://thespawrc.com/?page_id=685" target="_blank" rel="noopener">Official photo tour</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=The+sPaw+2144+Jackson+Blvd+Rapid+City+SD" target="_blank" rel="noopener">Directions</a></p>
 </article></dialog>
+<dialog class="pet-services about-us" id="about-us" aria-labelledby="about-title">
+  <form method="dialog" class="services-close"><button type="submit" autofocus aria-label="Close About Us">Close ✕</button></form>
+  <h2 id="about-title">About Us</h2>
+  <p class="about-tagline">Powered by Paws, Fueled by ZOOMIES!!</p>
+  <h3>Meet Deb &amp; Sunnie</h3>
+  <p>Hi! I'm Deb, and Sunnie, my Miniature Schnauzer rescue, is my four-legged co-pilot. We love exploring the country together in our camper van, Liberty. Wherever the road takes us, finding a safe place for Sunnie to stretch her legs and get her zoomies out is a priority.</p>
+  <h3>Why Free Dog Parks?</h3>
+  <p>Finding a free, fenced dog park while traveling isn't always as easy as it should be. We created FreeDogParks.com to help dog lovers, road trippers and RV travelers find places to play without having to guess what to expect when they arrive.</p>
+  <h3>What makes our site different?</h3>
+  <p>Whenever possible, we visit parks ourselves and share original photos and practical observations about fencing, separate play areas, water, shade, restrooms, accessibility and parking for larger vehicles. Parks we haven't personally visited are not presented as firsthand inspections.</p>
+  <p><strong>⭐ Sunnie’s Favorites</strong> highlights parks we've personally rated 4.5 out of 5 or higher. Our ratings reflect our own visits, not an average of public reviews.</p>
+  <p>Park information can change, so always check posted rules and current conditions before letting your dog off leash.</p>
+  <h3>Help us grow</h3>
+  <p>Know a great free dog park? We welcome your suggestions and corrections so we can help more traveling pups find their next adventure.</p>
+  <p class="about-actions"><a href="suggest-park.html">Suggest a Park</a><a href="mailto:updates@freedogparks.com?subject=FreeDogParks%20Website%20Feedback">Contact Us</a></p>
+</dialog>
 <footer style="padding:24px 16px; text-align:center; background:#f5f8f5; border-top:1px solid #ddd;">
+  <p><button id="aboutUsFooterButton" class="about-footer-button" type="button" aria-haspopup="dialog" aria-controls="about-us">About Us</button></p>
   <h2 style="margin:0 0 8px; color:#237a35;">Contact Us</h2>
   <p>Have a park to suggest, a correction, or feedback?</p>
   <a href="mailto:updates@freedogparks.com?subject=FreeDogParks%20Website%20Feedback"
@@ -1800,6 +1828,15 @@ const petServicesButton = document.getElementById('petServicesButton');
 const petServicesDialog = document.getElementById('pet-services');
 petServicesButton.addEventListener('click', () => petServicesDialog.showModal());
 petServicesDialog.addEventListener('close', () => petServicesButton.focus());
+const aboutUsDialog = document.getElementById('about-us');
+let aboutUsOpener;
+for (const button of [document.getElementById('aboutUsButton'), document.getElementById('aboutUsFooterButton')]) {
+  button.addEventListener('click', () => {
+    aboutUsOpener = button;
+    aboutUsDialog.showModal();
+  });
+}
+aboutUsDialog.addEventListener('close', () => aboutUsOpener?.focus());
 </script>
 <script src="published-inspections.js?v=20261223-gallery-restoration" defer></script>
 <script src="site-updates.js?v=20261018-fullupdate1" defer></script>
