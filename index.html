@@ -829,7 +829,7 @@ header { position: relative; z-index: 1001; }
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="parks.js?v=20261111-pawadise"></script>
+<script src="parks.js?v=20261225-riggle"></script>
 
 <script>
 
@@ -1138,6 +1138,7 @@ function renderMarkers(fitMap = true) {
                 ${park.visitorRating ? `<p><strong>Deb’s visit rating:</strong> ${park.visitorRating}/5 — ${park.lastVerified} (individual visit, not a public average)</p>` : ""}
                 ${park.coordinateSource ? `<p class="pin-note"><strong>Map pin:</strong> ${park.coordinateSource}</p>` : ""}
                 ${park.photos?.length ? `<details class="park-photos"><summary>Visit photos (${park.photos.length})</summary>${park.photos.map(photo => `<a href="${photo.src}" target="_blank" rel="noopener"><img src="${photo.src}" alt="${photo.alt}" loading="lazy"><span>${photo.alt}</span></a>`).join("")}</details>` : ""}
+                ${park.parkingPhotos?.length ? `<details class="park-photos"><summary>Parking photos (${park.parkingPhotos.length})</summary>${park.parkingPhotos.map(photo => `<a href="${photo.src}" target="_blank" rel="noopener"><img src="${photo.src}" alt="${photo.alt}" loading="lazy"><span>${photo.alt}</span></a>`).join("")}</details>` : ""}
 
                 <div style="
                     margin-top: 9px;

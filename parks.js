@@ -3727,3 +3727,92 @@ for(const record of records){const existing=parks.find(p=>p.name===record.name);
   "info": "FREE • 4.0/5 • Recommended • Not a Sunnie’s Favorite. Fully fenced grass dog park with multiple areas (small/large designations not verified), excellent fencing and double gates; inspected as safe. No posted small-dog weight limit. Waste bags, trash cans, fresh drinking water, bowls, benches, shade, picnic tables and agility equipment available. No restrooms, lighting or toys. Dedicated parking is limited; small Class C RV maximum. Wheelchair accessible, entrance directly at parking, fair cell service. Maintenance excellent. Posted hours sunrise to sunset.",
   "warning": "Limited parking; small Class C RV maximum. No restrooms or lighting."
 };const existing=parks.find(p=>p.name===record.name);if(existing)Object.assign(existing,record);else parks.push(record);})();
+
+
+/* Riggle Park owner inspection approved for publication December 25, 2026. */
+(()=>{const record={
+  "name": "Cedar Springs Dog Park (Riggle Park)",
+  "alternateName": "H.B. Riggle Memorial Park Dog Park",
+  "parkType": "Public Dog Park",
+  "parkSetting": "Inside a public park in a residential area",
+  "lat": 43.2222468,
+  "lng": -85.5580018,
+  "location": "275 W Beech St NE, Cedar Springs, MI 49319",
+  "coordinateSource": "Published dog park directions pin; precise gate coordinates not field verified.",
+  "status": "free",
+  "statusLabel": "🟢 FIELD VERIFIED FREE",
+  "offleash": true,
+  "fenced": true,
+  "separated": true,
+  "dogAreas": "Separate small and large dog areas",
+  "smallDogLimit": "Unknown",
+  "entranceGates": "Double-gated",
+  "fenceCondition": "Fair",
+  "safeForDogs": true,
+  "surface": "Grass",
+  "lighted": false,
+  "rv": true,
+  "parkingVanClassB": "Verified",
+  "parkingClassC": "Small Class C only",
+  "parkingClassA": "Not suitable",
+  "parking": "Shared public park lot; limited spaces; small Class C RV maximum; residential area",
+  "parkingType": "Shared public park lot",
+  "parkingAvailability": "Limited",
+  "largestVehicle": "Small Class C RV",
+  "wheelchairAccessible": false,
+  "distanceFromParking": "Short walk",
+  "cellService": "Excellent",
+  "water": "No fresh drinking water or bowls — bring your own",
+  "waterBowls": false,
+  "wasteBags": "Yes",
+  "trashCans": true,
+  "benches": true,
+  "shade": true,
+  "shadeDetails": "Minimal shade",
+  "picnicTables": true,
+  "restrooms": false,
+  "portaPotties": false,
+  "toys": true,
+  "agilityEquipment": false,
+  "hours": "Unknown",
+  "maintenance": "Fair",
+  "rating": 2.5,
+  "visitorRating": 2.5,
+  "recommend": true,
+  "sunniesFavorite": false,
+  "ownersFavorite": false,
+  "fieldVerified": true,
+  "lastVerified": "2026 (exact visit date unconfirmed)",
+  "verificationMethod": "Firsthand field inspection by Deb and Sunnie",
+  "source": "Free Dog Parks firsthand inspection and posted rules photograph; address and map pin checked against published dog park directions",
+  "sourceUrl": "https://doggieparknearme.com/parks/cedar-springs-dog-park-at-riggle-park-cedar-springs-mi",
+  "inspectionStatus": "Completed inspection",
+  "photoStatus": "Three original dog park photos and one original parking photo published",
+  "photos": [
+    {
+      "src": "photos/riggle/IMG_0412.jpeg",
+      "alt": "Riggle Park posted dog park rules",
+      "category": "park"
+    },
+    {
+      "src": "photos/riggle/IMG_0413.jpeg",
+      "alt": "Riggle Park fenced play areas, waste station, toys and picnic tables",
+      "category": "park"
+    },
+    {
+      "src": "photos/riggle/IMG_0414.jpeg",
+      "alt": "Riggle Park separate dog areas and double-gated entrance",
+      "category": "park"
+    }
+  ],
+  "parkingPhotos": [
+    {
+      "src": "photos/riggle/IMG_0415.jpeg",
+      "alt": "Riggle Park parking area, showing a Class B RV beside the neighborhood park",
+      "category": "parking"
+    }
+  ],
+  "accessNote": "Posted rules: Use at your own risk; owners are responsible for dogs and must supervise with a leash ready, leash dogs at entry and exit, and immediately remove waste or aggressive dogs. Handlers must be at least 16; children under 13 must be accompanied and supervised by an adult. Dogs should be under voice control. No human or dog food/treats, glass containers, sick or aggressive dogs, dogs in heat or puppies under four months.",
+  "info": "FREE • 2.5/5 • Recommended • Not a Sunnie’s Favorite. Fully fenced grass dog park inside a public park in a residential neighborhood. Separate small and large areas; fair fencing, double gates, and inspected as safe. Poop bags, trash cans, benches, picnic tables, toys and minimal shade. No fresh drinking water, bowls, restrooms, lighting or agility equipment. Limited shared public park parking; small Class C RV maximum. Short walk to entrance; not wheelchair accessible; excellent cell service. Maintenance fair.",
+  "warning": "Minimal shade. Bring water and a bowl; no restrooms. Fencing and maintenance were fair. Limited residential-area parking; small Class C RV maximum. Not wheelchair accessible."
+};const existing=parks.find(p=>p.name===record.name);if(existing)Object.assign(existing,record);else parks.push(record);})();
